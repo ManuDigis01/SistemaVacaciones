@@ -1,0 +1,140 @@
+﻿@model ML.Empleado
+@{
+    ViewBag.Title = "GetAll";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="container-fluid mt-4">
+
+    <!-- Barra de acciones -->
+    <div class="d-flex justify-content-end gap-3 mb-4">
+
+        <a href="@Url.Action("Form","Sistema")"
+           class="btn btn-primary fw-semibold shadow">
+            <i class="bi bi-person-plus-fill me-1"></i>
+            Agregar Empleado
+        </a>
+
+        <a href="@Url.Action("GetAllLista","Sistema")"
+           class="btn btn-secondary fw-semibold shadow text-white">
+            <i class="bi bi-list-check me-1"></i>
+            Lista de Permisos
+        </a>
+
+        <a href="@Url.Action("Solicitud","Sistema")"
+           class="btn btn-purple fw-semibold shadow">
+            <i class="bi bi-file-earmark-text-fill me-1"></i>
+            Solicitud de Permiso
+        </a>
+
+    </div>
+
+    <!-- Card principal -->
+    <div class="card border-0 shadow-lg">
+
+        <!-- Header elegante y llamativo -->
+        <div class="card-header text-white"
+             style="background: linear-gradient(90deg, #0F4C75, #00B4D8);">
+            <h5 class="mb-0 fw-bold">
+                <i class="bi bi-people-fill me-2"></i>
+                Gestión de Empleados
+            </h5>
+        </div>
+
+        <!-- Tabla -->
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+
+                    <thead class="text-uppercase small fw-bold"
+                           style="background-color:#F0F9FF; color:#0F4C75;">
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Apellido Paterno</th>
+                            <th>Apellido Materno</th>
+                            <th>Ingreso</th>
+                            <th>Correo</th>
+                            <th>Puesto</th>
+                            <th>Departamento</th>
+                            <th>Estatus</th>
+                            <th>Días</th>
+                            <th class="text-center">Editar</th>
+                            <th class="text-center">Eliminar</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (Model.Empleados != null && Model.Empleados.Count > 0)
+                        {
+                            foreach (ML.Empleado empleado in Model.Empleados)
+                            {
+                                <tr>
+                                    <td class="fw-semibold text-primary">
+                                        @empleado.Nombre
+                                    </td>
+                                    <td>@empleado.ApellidoPaterno</td>
+                                    <td>@empleado.ApellidoMaterno</td>
+                                    <td>@empleado.FechaIngreso</td>
+                                    <td class="text-muted">@empleado.Correo</td>
+                                    <td>@empleado.puesto.IdPuesto</td>
+                                    <td>@empleado.departamento.IdDepartamento</td>
+
+                                    <td>
+                                        <span class="badge rounded-pill bg-success px-3">
+                                            @empleado.Estatus
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="badge rounded-pill bg-info text-dark px-3">
+                                            @empleado.DiasDisponibles
+                                        </span>
+                                    </td>
+
+                                    <td class="text-center">
+                                        <a href="@Url.Action("Form","Sistema", new { idEmpleado = empleado.IdEmpleado })"
+                                           class="btn btn-sm btn-outline-primary">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+                                    </td>
+
+                                    <td class="text-center">
+                                        <a href="@Url.Action("Delete","Sistema", new { idEmpleado = empleado.IdEmpleado })"
+                                           class="btn btn-sm btn-outline-danger"
+                                           onclick="return confirm('¿Eliminar este empleado?')">
+                                            <i class="bi bi-trash-fill"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="11" class="text-center text-muted py-4">
+                                    No hay registros disponibles
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    .btn-purple {
+        background-color: #6F42C1;
+        color: #fff;
+        border: none;
+    }
+
+        .btn-purple:hover {
+            background-color: #59339D;
+            color: #fff;
+        }
+</style>

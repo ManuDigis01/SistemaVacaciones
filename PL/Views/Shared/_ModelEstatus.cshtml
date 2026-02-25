@@ -1,0 +1,50 @@
+﻿<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+<link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+<script src="http://bootboxjs.com/bootbox.js"></script>
+<link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
+<div class="modal fade" id="Modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content" style="border-radius: 12px; overflow: hidden; border: none; box-shadow: 0 5px 25px rgba(0,0,0,0.3);">
+
+            <!-- Header con imagen -->
+            <div class="modal-header" style="background: linear-gradient(90deg, #0B3C49, #000000); color: #fff; border-bottom: none; display:flex; align-items:center;">
+
+                <!-- Imagen de usuario -->
+                <img src="https://static.vecteezy.com/system/resources/thumbnails/027/842/188/small/user-ecommerce-icon-fill-style-png.png"
+                     alt="Usuario"
+                     class="img-circle"
+                     style="width:50px; height:50px; margin-right: 15px; border: 2px solid #FF4C4C;">
+
+                <h4 class="modal-title">
+                    <i class="fa fa-info-circle" style="color: #FF4C4C; margin-right: 10px;"></i>
+                    Aviso Importante
+                </h4>
+
+                <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar" style="color: #fff; opacity:1; margin-left:auto;">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body" style="background-color: #F0F0F0; color: #0B3C49; font-weight: 500; padding: 25px 20px; text-align: center;">
+               
+                <h5>@ViewBag.Message</h5>
+                <p style="margin-top: 10px; color: #555;">Esta acción no se puede deshacer.</p>
+            </div>
+
+            <!-- Footer -->
+            <div class="modal-footer" style="background-color: #E5E5E5; border-top: none; justify-content: center;">
+                @Html.ActionLink("Aceptar", "GetAllLista", "Sistema", null, new { @class = "btn btn-danger btn-lg fw-bold shadow-sm", style = "border-radius: 30px;" })
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#Modal').modal('show');
+    });
+</script>
+

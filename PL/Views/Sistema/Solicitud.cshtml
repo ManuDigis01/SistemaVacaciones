@@ -1,0 +1,111 @@
+﻿@model ML.SolicitudVacaciones
+@{
+    ViewBag.Title = "Solicitud de Permiso";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+            <div class="card border-0 shadow-lg" style="border-radius: 15px;">
+
+                <!-- Header -->
+                <div class="card-header text-white text-center"
+                     style="background: linear-gradient(90deg, #0B3C49, #000000);
+                            border-radius: 15px 15px 0 0;">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="bi bi-file-earmark-text me-2"></i>
+                        Solicitud de Permiso
+                    </h5>
+                </div>
+
+                <div class="card-body">
+
+                    @using (Html.BeginForm("Solicitud", "Sistema", FormMethod.Post))
+                    {
+                        <!-- ================= EMPLEADO ================= -->
+                        <h6 class="fw-bold text-secondary mb-3">
+                            <i class="bi bi-person me-2"></i> Empleado
+                        </h6>
+
+                        <div class="row g-4 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Nombre del Empleado</label>
+                                @Html.DropDownListFor(model => model.empleado.IdEmpleado, new SelectList(Model.empleado.Empleados, "IdEmpleado", "Nombre"), "Selecciona Empelado", new { @class = "form-select" })
+
+                            </div>
+                        </div>
+
+                        <hr />
+
+                        <!-- ================= DATOS DE LA SOLICITUD ================= -->
+                        <h6 class="fw-bold text-secondary mb-3">
+                            <i class="bi bi-calendar-check me-2"></i> Datos de la Solicitud
+                        </h6>
+
+                        <div class="row g-4">
+
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Fecha de Solicitud</label>
+                                @Html.TextBoxFor(m => m.FechaSolicitud,
+                                    new { @type = "date", @class = "form-control" })
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Fecha Inicio</label>
+                                @Html.TextBoxFor(m => m.FechaInicio,
+                                    new { @type = "date", @class = "form-control" })
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Fecha Fin</label>
+                                @Html.TextBoxFor(m => m.FechaFin,
+                                    new { @type = "date", @class = "form-control" })
+                            </div>
+
+
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Comentarios</label>
+                                @Html.TextAreaFor(m => m.Comentarios,
+                                    new
+                                         {
+                                        @class = "form-control",
+                                        rows = "4",
+                                        placeholder = "Describe el motivo del permiso..."
+                                    })
+                            </div>
+                        </div>
+
+                        <!-- BOTÓN -->
+                        <div class="d-grid gap-2 col-4 mx-auto mt-4">
+                            <button type="submit"
+                                    class="btn btn-gradient fw-bold shadow-lg"
+                                    style="border-radius:50px;padding:12px 20px;font-size:1.1rem;">
+                                <i class="bi bi-send-check me-2"></i>
+                                Generar Solicitud
+                            </button>
+                        </div>
+                    }
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn-gradient {
+        background: linear-gradient(90deg, #1E90FF, #00BFFF);
+        color: white;
+        font-weight: 600;
+        border: none;
+    }
+
+        .btn-gradient:hover {
+            background: linear-gradient(90deg, #00BFFF, #1E90FF);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+            color: #fff;
+        }
+</style>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="86f505722938465b9d74de917c3b5c95" Name="Diagram1">
+        <EntityTypeShape EntityType="SistemaVacacionesModel.Departamento" Width="1.5" PointX="0.75" PointY="5.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="SistemaVacacionesModel.DetalleSolicitudVacacione" Width="1.5" PointX="10.5" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SistemaVacacionesModel.Empleado" Width="1.5" PointX="3" PointY="4.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="SistemaVacacionesModel.EmpleadoAccion" Width="1.5" PointX="8.25" PointY="1.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SistemaVacacionesModel.EstatusSolicitud" Width="1.5" PointX="6" PointY="1.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="SistemaVacacionesModel.HistorialAprobacione" Width="1.5" PointX="10.5" PointY="2.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SistemaVacacionesModel.Jefe" Width="1.5" PointX="3" PointY="1.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="SistemaVacacionesModel.JefeEmpleado" Width="1.5" PointX="5.25" PointY="4.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="SistemaVacacionesModel.LoginUsuario" Width="1.5" PointX="0.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="SistemaVacacionesModel.PeriodoVacacional" Width="1.5" PointX="5.25" PointY="8.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="SistemaVacacionesModel.Puesto" Width="1.5" PointX="0.75" PointY="2.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="SistemaVacacionesModel.SolicitudVacacione" Width="1.5" PointX="8.25" PointY="5" IsExpanded="true" />
+        <AssociationConnector Association="SistemaVacacionesModel.FK__Empleado__IdDepa__286302EC" ManuallyRouted="false" />
+        <AssociationConnector Association="SistemaVacacionesModel.FK__DetalleSo__IdSol__36B12243" ManuallyRouted="false" />
+        <AssociationConnector Association="SistemaVacacionesModel.FK__Empleado__IdPues__276EDEB3" ManuallyRouted="false" />
+        <AssociationConnector Association="SistemaVacacionesModel.FK__JefeEmple__IdEmp__59FA5E80" ManuallyRouted="false" />
+        <AssociationConnector Association="SistemaVacacionesModel.FK__PeriodoVa__IdEmp__2B3F6F97" ManuallyRouted="false" />
+        <AssociationConnector Association="SistemaVacacionesModel.FK__Solicitud__IdEmp__32E0915F" ManuallyRouted="false" />
+        <AssociationConnector Association="SistemaVacacionesModel.FK__Historial__IdEmp__47DBAE45" ManuallyRouted="false" />
+        <AssociationConnector Association="SistemaVacacionesModel.FK__Solicitud__IdEst__33D4B598" ManuallyRouted="false" />
+        <AssociationConnector Association="SistemaVacacionesModel.FK__Historial__IdSol__46E78A0C" ManuallyRouted="false" />
+        <AssociationConnector Association="SistemaVacacionesModel.FK__JefeEmple__IdJef__5AEE82B9" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

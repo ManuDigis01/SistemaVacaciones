@@ -1,0 +1,183 @@
+﻿@model ML.Empleado
+@{
+    ViewBag.Title = "Form";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+            <div class="card border-0 shadow-lg" style="border-radius: 15px;">
+
+                <!-- Header -->
+                <div class="card-header text-white"
+                     style="background: linear-gradient(90deg, #0B3C49, #000000); border-top-left-radius: 15px; border-top-right-radius: 15px;">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="bi bi-person-plus-fill me-2"></i>
+                        Agregar Nuevo Empleado
+                    </h5>
+                </div>
+
+                <!-- Form -->
+                <div class="card-body">
+
+                    @using (Html.BeginForm("Form", "Sistema", FormMethod.Post))
+                    {
+                        <div class="row g-4">
+
+                            <!-- Nombre -->
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Nombre</label>
+                                @Html.TextBoxFor(model => model.Nombre, new { @class = "form-control", placeholder = "Nombre", @onkeypress = "SoloLetras(this)" })
+                            </div>
+
+                            <!-- Apellido Paterno -->
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Apellido Paterno</label>
+                                @Html.TextBoxFor(model => model.ApellidoPaterno, new { @class = "form-control", placeholder = "Apellido Paterno", @onkeypress = "SoloLetras(this)" })
+                            </div>
+
+                            <!-- Apellido Materno -->
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Apellido Materno</label>
+                                @Html.TextBoxFor(model => model.ApellidoMaterno, new { @class = "form-control", placeholder = "Apellido Materno", @onkeypress = "SoloLetras(this)" })
+                            </div>
+
+                            <!-- Fecha Ingreso -->
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Fecha de Ingreso</label>
+                                @Html.TextBoxFor(model => model.FechaIngreso, new { @type = "date", @class = "form-control", @Value = Model.FechaIngreso.ToString("yyyy-MM-dd") })
+                            </div>
+
+                            <!-- Correo -->
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Correo Electrónico</label>
+                                @Html.TextBoxFor(model => model.Correo, new { @class = "form-control", type = "email", placeholder = "correo@empresa.com" })
+                            </div>
+
+                            <!-- Días Disponibles -->
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Días Disponibles</label>
+                                @Html.TextBoxFor(model => model.DiasDisponibles, new { @class = "form-control", type = "number", min = "0" })
+                            </div>
+
+                            <!-- Puesto -->
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Puesto</label>
+                                @Html.DropDownListFor(model => model.puesto.IdPuesto, new SelectList(Model.puesto.Puestos, "IdPuesto", "NombrePuesto"), "Selecciona el Puesto", new { @class = "form-select" })
+                            </div>
+
+                            <!-- Departamento -->
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Departamento</label>
+                                @Html.DropDownListFor(model => model.departamento.IdDepartamento, new SelectList(Model.departamento.Departamentos, "IdDepartamento", "NombreDepartamento"), "Selecciona Departamento", new { @class = "form-select" })
+                            </div>
+
+                            <!-- Estatus -->
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Estatus</label>
+                                @Html.DropDownListFor(
+                                    model => model.Estatus,
+                                    new SelectList(new[] {
+                                        new { Value = true, Text = "Activo" },
+                                        new { Value = false, Text = "Inactivo" }
+                                    }, "Value", "Text"),
+                                    "Seleccione estatus",
+                                    new { @class = "form-select" }
+                                )
+                            </div>
+
+                        </div>
+
+                        <div class="d-grid gap-2 col-4 mx-auto mt-4">
+                            <button type="submit" class="btn btn-gradient fw-bold shadow-lg" style="border-radius: 50px; padding: 12px 20px; font-size: 1.1rem; transition: all 0.3s;">
+                                <i class="bi bi-check-circle me-2"></i> Agregar Empleado
+                            </button>
+                        </div>
+
+                    }
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    function SoloLetras(input) {
+        var str = String.fromCharCode(!event.charCode ? event.which : event.charCode);
+        var regex = new RegExp(/[A-zÁ-ú\s]+$/);
+
+        if (regex.test(str)) {
+
+            $(input).removeClass("is-invalid")
+            $(input).addClass("is-valid")
+
+            let padre = $(input).closest('div');
+            let span = $(padre).find('span')
+
+            let mensaje = $(padre).find('div')
+
+            if (mensaje.length == 0) {
+                let mensajeBien = "<div class='valid-feedback'>Looks good!</div>"
+                padre.append(mensajeBien)
+
+            } else {
+
+                // ← AGREGADO: elimina mensajes previos
+                padre.find('.invalid-feedback').remove();
+
+
+            }
+
+            return true;
+        }
+        else {
+
+            $(input).removeClass("is-valid")
+            $(input).addClass("is-invalid")
+
+            let padre = $(input).closest('div');
+            let span = $(padre).find('span')
+
+            let mensaje = $(padre).find('div')
+
+            if (mensaje.length == 0) {
+
+                let mensajeMal = "<div class='invalid-feedback'>No valido. </div> "
+                padre.append(mensajeMal)
+            } else {
+                padre.find('.valid-feedback').remove();
+            }
+
+            event.preventDefault();
+            return false;
+        }
+
+    }
+
+</script>
+
+<style>
+    .btn-gradient {
+        background: linear-gradient(90deg, #FF4C4C, #FF7F50); /* rojo a naranja */
+        color: white;
+        font-weight: 600;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        border: none;
+    }
+
+        .btn-gradient:hover {
+            background: linear-gradient(90deg, #FF7F50, #FF4C4C); /* invertir gradiente al hover */
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+            cursor: pointer;
+            color: #fff;
+        }
+</style>

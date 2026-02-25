@@ -1,0 +1,985 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="SistemaVacacionesModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Departamento">
+          <Key>
+            <PropertyRef Name="IdDepartamento" />
+          </Key>
+          <Property Name="IdDepartamento" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NombreDepartamento" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="DetalleSolicitudVacaciones">
+          <Key>
+            <PropertyRef Name="IdDetalle" />
+          </Key>
+          <Property Name="IdDetalle" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdSolicitud" Type="int" />
+          <Property Name="Fecha" Type="date" />
+        </EntityType>
+        <EntityType Name="Empleado">
+          <Key>
+            <PropertyRef Name="IdEmpleado" />
+          </Key>
+          <Property Name="IdEmpleado" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nombre" Type="varchar" MaxLength="15" />
+          <Property Name="ApellidoPaterno" Type="varchar" MaxLength="15" />
+          <Property Name="ApellidoMaterno" Type="varchar" MaxLength="15" />
+          <Property Name="FechaIngreso" Type="date" />
+          <Property Name="Correo" Type="varchar" MaxLength="50" />
+          <Property Name="IdPuesto" Type="int" />
+          <Property Name="IdDepartamento" Type="int" />
+          <Property Name="Estatus" Type="bit" />
+          <Property Name="DiasDisponibles" Type="int" />
+        </EntityType>
+        <EntityType Name="EmpleadoAccion">
+          <Key>
+            <PropertyRef Name="IdEmpleadoAccion" />
+          </Key>
+          <Property Name="IdEmpleadoAccion" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NombreAccion" Type="varchar" MaxLength="50" />
+          <Property Name="Comentarios" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="EstatusSolicitud">
+          <Key>
+            <PropertyRef Name="IdEstatusSolicitud" />
+          </Key>
+          <Property Name="IdEstatusSolicitud" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NombreEstatus" Type="varchar" MaxLength="15" />
+        </EntityType>
+        <EntityType Name="HistorialAprobaciones">
+          <Key>
+            <PropertyRef Name="IdHistorial" />
+          </Key>
+          <Property Name="IdHistorial" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdSolicitud" Type="int" />
+          <Property Name="FechaAccion" Type="date" />
+          <Property Name="IdEmpleadoAccion" Type="int" />
+        </EntityType>
+        <EntityType Name="Jefe">
+          <Key>
+            <PropertyRef Name="IdJefe" />
+          </Key>
+          <Property Name="IdJefe" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NombreJefe" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="JefeEmpleado">
+          <Key>
+            <PropertyRef Name="IdJefeEmpleado" />
+          </Key>
+          <Property Name="IdJefeEmpleado" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdEmpleado" Type="int" />
+          <Property Name="IdJefe" Type="int" />
+        </EntityType>
+        <EntityType Name="LoginUsuario">
+          <Key>
+            <PropertyRef Name="IdLoginUsuario" />
+          </Key>
+          <Property Name="IdLoginUsuario" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Correo" Type="varchar" MaxLength="100" />
+          <Property Name="Clave" Type="varchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="PeriodoVacacional">
+          <Key>
+            <PropertyRef Name="IdPeriodoVacacional" />
+          </Key>
+          <Property Name="IdPeriodoVacacional" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdEmpleado" Type="int" />
+          <Property Name="lapso" Type="date" />
+          <Property Name="DiasOtorgados" Type="int" />
+          <Property Name="DiasTomados" Type="int" />
+          <Property Name="DiasRestantes" Type="int" />
+        </EntityType>
+        <EntityType Name="Puesto">
+          <Key>
+            <PropertyRef Name="IdPuesto" />
+          </Key>
+          <Property Name="IdPuesto" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NombrePuesto" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="SolicitudVacaciones">
+          <Key>
+            <PropertyRef Name="IdSolicitud" />
+          </Key>
+          <Property Name="IdSolicitud" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdEmpleado" Type="int" />
+          <Property Name="FechaSolicitud" Type="date" />
+          <Property Name="FechaInicio" Type="date" />
+          <Property Name="FechaFin" Type="date" />
+          <Property Name="TotalDias" Type="int" />
+          <Property Name="Comentarios" Type="varchar" MaxLength="100" />
+          <Property Name="IdEstatusSolicitud" Type="int" />
+        </EntityType>
+        <Association Name="FK__DetalleSo__IdSol__36B12243">
+          <End Role="SolicitudVacaciones" Type="Self.SolicitudVacaciones" Multiplicity="0..1" />
+          <End Role="DetalleSolicitudVacaciones" Type="Self.DetalleSolicitudVacaciones" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SolicitudVacaciones">
+              <PropertyRef Name="IdSolicitud" />
+            </Principal>
+            <Dependent Role="DetalleSolicitudVacaciones">
+              <PropertyRef Name="IdSolicitud" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Empleado__IdDepa__286302EC">
+          <End Role="Departamento" Type="Self.Departamento" Multiplicity="0..1" />
+          <End Role="Empleado" Type="Self.Empleado" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Departamento">
+              <PropertyRef Name="IdDepartamento" />
+            </Principal>
+            <Dependent Role="Empleado">
+              <PropertyRef Name="IdDepartamento" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Empleado__IdPues__276EDEB3">
+          <End Role="Puesto" Type="Self.Puesto" Multiplicity="0..1" />
+          <End Role="Empleado" Type="Self.Empleado" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Puesto">
+              <PropertyRef Name="IdPuesto" />
+            </Principal>
+            <Dependent Role="Empleado">
+              <PropertyRef Name="IdPuesto" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Historial__IdEmp__47DBAE45">
+          <End Role="EmpleadoAccion" Type="Self.EmpleadoAccion" Multiplicity="0..1" />
+          <End Role="HistorialAprobaciones" Type="Self.HistorialAprobaciones" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EmpleadoAccion">
+              <PropertyRef Name="IdEmpleadoAccion" />
+            </Principal>
+            <Dependent Role="HistorialAprobaciones">
+              <PropertyRef Name="IdEmpleadoAccion" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Historial__IdSol__46E78A0C">
+          <End Role="SolicitudVacaciones" Type="Self.SolicitudVacaciones" Multiplicity="0..1" />
+          <End Role="HistorialAprobaciones" Type="Self.HistorialAprobaciones" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SolicitudVacaciones">
+              <PropertyRef Name="IdSolicitud" />
+            </Principal>
+            <Dependent Role="HistorialAprobaciones">
+              <PropertyRef Name="IdSolicitud" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__JefeEmple__IdEmp__59FA5E80">
+          <End Role="Empleado" Type="Self.Empleado" Multiplicity="0..1" />
+          <End Role="JefeEmpleado" Type="Self.JefeEmpleado" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Empleado">
+              <PropertyRef Name="IdEmpleado" />
+            </Principal>
+            <Dependent Role="JefeEmpleado">
+              <PropertyRef Name="IdEmpleado" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__JefeEmple__IdJef__5AEE82B9">
+          <End Role="Jefe" Type="Self.Jefe" Multiplicity="0..1" />
+          <End Role="JefeEmpleado" Type="Self.JefeEmpleado" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Jefe">
+              <PropertyRef Name="IdJefe" />
+            </Principal>
+            <Dependent Role="JefeEmpleado">
+              <PropertyRef Name="IdJefe" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PeriodoVa__IdEmp__2B3F6F97">
+          <End Role="Empleado" Type="Self.Empleado" Multiplicity="0..1" />
+          <End Role="PeriodoVacacional" Type="Self.PeriodoVacacional" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Empleado">
+              <PropertyRef Name="IdEmpleado" />
+            </Principal>
+            <Dependent Role="PeriodoVacacional">
+              <PropertyRef Name="IdEmpleado" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Solicitud__IdEmp__32E0915F">
+          <End Role="Empleado" Type="Self.Empleado" Multiplicity="0..1" />
+          <End Role="SolicitudVacaciones" Type="Self.SolicitudVacaciones" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Empleado">
+              <PropertyRef Name="IdEmpleado" />
+            </Principal>
+            <Dependent Role="SolicitudVacaciones">
+              <PropertyRef Name="IdEmpleado" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Solicitud__IdEst__33D4B598">
+          <End Role="EstatusSolicitud" Type="Self.EstatusSolicitud" Multiplicity="0..1" />
+          <End Role="SolicitudVacaciones" Type="Self.SolicitudVacaciones" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EstatusSolicitud">
+              <PropertyRef Name="IdEstatusSolicitud" />
+            </Principal>
+            <Dependent Role="SolicitudVacaciones">
+              <PropertyRef Name="IdEstatusSolicitud" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="AccionAdd" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdSolicitud" Type="int" Mode="In" />
+          <Parameter Name="IdEmpleadoAccion" Type="int" Mode="In" />
+        </Function>
+        <Function Name="DepartamentoGetAll" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="EmpleadoAdd" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Nombre" Type="varchar" Mode="In" />
+          <Parameter Name="ApellidoPaterno" Type="varchar" Mode="In" />
+          <Parameter Name="ApellidoMaterno" Type="varchar" Mode="In" />
+          <Parameter Name="FechaIngreso" Type="date" Mode="In" />
+          <Parameter Name="Correo" Type="varchar" Mode="In" />
+          <Parameter Name="IdPuesto" Type="int" Mode="In" />
+          <Parameter Name="IdDepartamento" Type="int" Mode="In" />
+          <Parameter Name="Estatus" Type="bit" Mode="In" />
+          <Parameter Name="DiasDisponibles" Type="int" Mode="In" />
+        </Function>
+        <Function Name="EmpleadoDelete" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdEmpleado" Type="int" Mode="In" />
+        </Function>
+        <Function Name="EmpleadoGetAll" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="EmpleadoGetById" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdEmpleado" Type="int" Mode="In" />
+        </Function>
+        <Function Name="EmpleadoUpdate" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdEmpleado" Type="int" Mode="In" />
+          <Parameter Name="Nombre" Type="varchar" Mode="In" />
+          <Parameter Name="ApellidoPaterno" Type="varchar" Mode="In" />
+          <Parameter Name="ApellidoMaterno" Type="varchar" Mode="In" />
+          <Parameter Name="FechaIngreso" Type="date" Mode="In" />
+          <Parameter Name="Correo" Type="varchar" Mode="In" />
+          <Parameter Name="IdPuesto" Type="int" Mode="In" />
+          <Parameter Name="IdDepartamento" Type="int" Mode="In" />
+          <Parameter Name="Estatus" Type="bit" Mode="In" />
+          <Parameter Name="DiasDisponibles" Type="int" Mode="In" />
+        </Function>
+        <Function Name="GetAllSolicitudes" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="LoginUsuarioVacaciones" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Correo" Type="varchar" Mode="In" />
+          <Parameter Name="Clave" Type="varchar" Mode="In" />
+          <Parameter Name="Registrado" Type="bit" Mode="InOut" />
+          <Parameter Name="Mensaje" Type="varchar" Mode="InOut" />
+        </Function>
+        <Function Name="PuestoGetAll" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="SolicitudesAdd" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdEmpleado" Type="int" Mode="In" />
+          <Parameter Name="FechaSolicitud" Type="date" Mode="In" />
+          <Parameter Name="FechaInicio" Type="date" Mode="In" />
+          <Parameter Name="FechaFin" Type="date" Mode="In" />
+          <Parameter Name="Comentarios" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="SolicitudesDelete" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdSolicitud" Type="int" Mode="In" />
+        </Function>
+        <Function Name="UpdateEstatus" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdSolicitud" Type="int" Mode="In" />
+          <Parameter Name="IdEstatusSolicitud" Type="int" Mode="In" />
+        </Function>
+        <Function Name="ValidacionUsuario" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Correo" Type="varchar" Mode="In" />
+          <Parameter Name="Clave" Type="varchar" Mode="In" />
+        </Function>
+        <EntityContainer Name="SistemaVacacionesModelStoreContainer">
+          <EntitySet Name="Departamento" EntityType="Self.Departamento" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DetalleSolicitudVacaciones" EntityType="Self.DetalleSolicitudVacaciones" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Empleado" EntityType="Self.Empleado" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EmpleadoAccion" EntityType="Self.EmpleadoAccion" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EstatusSolicitud" EntityType="Self.EstatusSolicitud" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="HistorialAprobaciones" EntityType="Self.HistorialAprobaciones" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Jefe" EntityType="Self.Jefe" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="JefeEmpleado" EntityType="Self.JefeEmpleado" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LoginUsuario" EntityType="Self.LoginUsuario" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PeriodoVacacional" EntityType="Self.PeriodoVacacional" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Puesto" EntityType="Self.Puesto" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SolicitudVacaciones" EntityType="Self.SolicitudVacaciones" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__DetalleSo__IdSol__36B12243" Association="Self.FK__DetalleSo__IdSol__36B12243">
+            <End Role="SolicitudVacaciones" EntitySet="SolicitudVacaciones" />
+            <End Role="DetalleSolicitudVacaciones" EntitySet="DetalleSolicitudVacaciones" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Empleado__IdDepa__286302EC" Association="Self.FK__Empleado__IdDepa__286302EC">
+            <End Role="Departamento" EntitySet="Departamento" />
+            <End Role="Empleado" EntitySet="Empleado" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Empleado__IdPues__276EDEB3" Association="Self.FK__Empleado__IdPues__276EDEB3">
+            <End Role="Puesto" EntitySet="Puesto" />
+            <End Role="Empleado" EntitySet="Empleado" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Historial__IdEmp__47DBAE45" Association="Self.FK__Historial__IdEmp__47DBAE45">
+            <End Role="EmpleadoAccion" EntitySet="EmpleadoAccion" />
+            <End Role="HistorialAprobaciones" EntitySet="HistorialAprobaciones" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Historial__IdSol__46E78A0C" Association="Self.FK__Historial__IdSol__46E78A0C">
+            <End Role="SolicitudVacaciones" EntitySet="SolicitudVacaciones" />
+            <End Role="HistorialAprobaciones" EntitySet="HistorialAprobaciones" />
+          </AssociationSet>
+          <AssociationSet Name="FK__JefeEmple__IdEmp__59FA5E80" Association="Self.FK__JefeEmple__IdEmp__59FA5E80">
+            <End Role="Empleado" EntitySet="Empleado" />
+            <End Role="JefeEmpleado" EntitySet="JefeEmpleado" />
+          </AssociationSet>
+          <AssociationSet Name="FK__JefeEmple__IdJef__5AEE82B9" Association="Self.FK__JefeEmple__IdJef__5AEE82B9">
+            <End Role="Jefe" EntitySet="Jefe" />
+            <End Role="JefeEmpleado" EntitySet="JefeEmpleado" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PeriodoVa__IdEmp__2B3F6F97" Association="Self.FK__PeriodoVa__IdEmp__2B3F6F97">
+            <End Role="Empleado" EntitySet="Empleado" />
+            <End Role="PeriodoVacacional" EntitySet="PeriodoVacacional" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Solicitud__IdEmp__32E0915F" Association="Self.FK__Solicitud__IdEmp__32E0915F">
+            <End Role="Empleado" EntitySet="Empleado" />
+            <End Role="SolicitudVacaciones" EntitySet="SolicitudVacaciones" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Solicitud__IdEst__33D4B598" Association="Self.FK__Solicitud__IdEst__33D4B598">
+            <End Role="EstatusSolicitud" EntitySet="EstatusSolicitud" />
+            <End Role="SolicitudVacaciones" EntitySet="SolicitudVacaciones" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="SistemaVacacionesModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Departamento">
+          <Key>
+            <PropertyRef Name="IdDepartamento" />
+          </Key>
+          <Property Name="IdDepartamento" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NombreDepartamento" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Empleadoes" Relationship="Self.FK__Empleado__IdDepa__286302EC" FromRole="Departamento" ToRole="Empleado" />
+        </EntityType>
+        <EntityType Name="DetalleSolicitudVacacione">
+          <Key>
+            <PropertyRef Name="IdDetalle" />
+          </Key>
+          <Property Name="IdDetalle" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdSolicitud" Type="Int32" />
+          <Property Name="Fecha" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="SolicitudVacacione" Relationship="Self.FK__DetalleSo__IdSol__36B12243" FromRole="DetalleSolicitudVacaciones" ToRole="SolicitudVacaciones" />
+        </EntityType>
+        <EntityType Name="Empleado">
+          <Key>
+            <PropertyRef Name="IdEmpleado" />
+          </Key>
+          <Property Name="IdEmpleado" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nombre" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="ApellidoPaterno" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="ApellidoMaterno" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="FechaIngreso" Type="DateTime" Precision="0" />
+          <Property Name="Correo" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IdPuesto" Type="Int32" />
+          <Property Name="IdDepartamento" Type="Int32" />
+          <Property Name="Estatus" Type="Boolean" />
+          <Property Name="DiasDisponibles" Type="Int32" />
+          <NavigationProperty Name="Departamento" Relationship="Self.FK__Empleado__IdDepa__286302EC" FromRole="Empleado" ToRole="Departamento" />
+          <NavigationProperty Name="Puesto" Relationship="Self.FK__Empleado__IdPues__276EDEB3" FromRole="Empleado" ToRole="Puesto" />
+          <NavigationProperty Name="JefeEmpleadoes" Relationship="Self.FK__JefeEmple__IdEmp__59FA5E80" FromRole="Empleado" ToRole="JefeEmpleado" />
+          <NavigationProperty Name="PeriodoVacacionals" Relationship="Self.FK__PeriodoVa__IdEmp__2B3F6F97" FromRole="Empleado" ToRole="PeriodoVacacional" />
+          <NavigationProperty Name="SolicitudVacaciones" Relationship="Self.FK__Solicitud__IdEmp__32E0915F" FromRole="Empleado" ToRole="SolicitudVacaciones" />
+        </EntityType>
+        <EntityType Name="EmpleadoAccion">
+          <Key>
+            <PropertyRef Name="IdEmpleadoAccion" />
+          </Key>
+          <Property Name="IdEmpleadoAccion" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NombreAccion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Comentarios" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="HistorialAprobaciones" Relationship="Self.FK__Historial__IdEmp__47DBAE45" FromRole="EmpleadoAccion" ToRole="HistorialAprobaciones" />
+        </EntityType>
+        <EntityType Name="EstatusSolicitud">
+          <Key>
+            <PropertyRef Name="IdEstatusSolicitud" />
+          </Key>
+          <Property Name="IdEstatusSolicitud" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NombreEstatus" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="SolicitudVacaciones" Relationship="Self.FK__Solicitud__IdEst__33D4B598" FromRole="EstatusSolicitud" ToRole="SolicitudVacaciones" />
+        </EntityType>
+        <EntityType Name="HistorialAprobacione">
+          <Key>
+            <PropertyRef Name="IdHistorial" />
+          </Key>
+          <Property Name="IdHistorial" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdSolicitud" Type="Int32" />
+          <Property Name="FechaAccion" Type="DateTime" Precision="0" />
+          <Property Name="IdEmpleadoAccion" Type="Int32" />
+          <NavigationProperty Name="EmpleadoAccion" Relationship="Self.FK__Historial__IdEmp__47DBAE45" FromRole="HistorialAprobaciones" ToRole="EmpleadoAccion" />
+          <NavigationProperty Name="SolicitudVacacione" Relationship="Self.FK__Historial__IdSol__46E78A0C" FromRole="HistorialAprobaciones" ToRole="SolicitudVacaciones" />
+        </EntityType>
+        <EntityType Name="Jefe">
+          <Key>
+            <PropertyRef Name="IdJefe" />
+          </Key>
+          <Property Name="IdJefe" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NombreJefe" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="JefeEmpleadoes" Relationship="Self.FK__JefeEmple__IdJef__5AEE82B9" FromRole="Jefe" ToRole="JefeEmpleado" />
+        </EntityType>
+        <EntityType Name="JefeEmpleado">
+          <Key>
+            <PropertyRef Name="IdJefeEmpleado" />
+          </Key>
+          <Property Name="IdJefeEmpleado" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdEmpleado" Type="Int32" />
+          <Property Name="IdJefe" Type="Int32" />
+          <NavigationProperty Name="Empleado" Relationship="Self.FK__JefeEmple__IdEmp__59FA5E80" FromRole="JefeEmpleado" ToRole="Empleado" />
+          <NavigationProperty Name="Jefe" Relationship="Self.FK__JefeEmple__IdJef__5AEE82B9" FromRole="JefeEmpleado" ToRole="Jefe" />
+        </EntityType>
+        <EntityType Name="LoginUsuario">
+          <Key>
+            <PropertyRef Name="IdLoginUsuario" />
+          </Key>
+          <Property Name="IdLoginUsuario" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Correo" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Clave" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="PeriodoVacacional">
+          <Key>
+            <PropertyRef Name="IdPeriodoVacacional" />
+          </Key>
+          <Property Name="IdPeriodoVacacional" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdEmpleado" Type="Int32" />
+          <Property Name="lapso" Type="DateTime" Precision="0" />
+          <Property Name="DiasOtorgados" Type="Int32" />
+          <Property Name="DiasTomados" Type="Int32" />
+          <Property Name="DiasRestantes" Type="Int32" />
+          <NavigationProperty Name="Empleado" Relationship="Self.FK__PeriodoVa__IdEmp__2B3F6F97" FromRole="PeriodoVacacional" ToRole="Empleado" />
+        </EntityType>
+        <EntityType Name="Puesto">
+          <Key>
+            <PropertyRef Name="IdPuesto" />
+          </Key>
+          <Property Name="IdPuesto" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NombrePuesto" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Empleadoes" Relationship="Self.FK__Empleado__IdPues__276EDEB3" FromRole="Puesto" ToRole="Empleado" />
+        </EntityType>
+        <EntityType Name="SolicitudVacacione">
+          <Key>
+            <PropertyRef Name="IdSolicitud" />
+          </Key>
+          <Property Name="IdSolicitud" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdEmpleado" Type="Int32" />
+          <Property Name="FechaSolicitud" Type="DateTime" Precision="0" />
+          <Property Name="FechaInicio" Type="DateTime" Precision="0" />
+          <Property Name="FechaFin" Type="DateTime" Precision="0" />
+          <Property Name="TotalDias" Type="Int32" />
+          <Property Name="Comentarios" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="IdEstatusSolicitud" Type="Int32" />
+          <NavigationProperty Name="DetalleSolicitudVacaciones" Relationship="Self.FK__DetalleSo__IdSol__36B12243" FromRole="SolicitudVacaciones" ToRole="DetalleSolicitudVacaciones" />
+          <NavigationProperty Name="Empleado" Relationship="Self.FK__Solicitud__IdEmp__32E0915F" FromRole="SolicitudVacaciones" ToRole="Empleado" />
+          <NavigationProperty Name="EstatusSolicitud" Relationship="Self.FK__Solicitud__IdEst__33D4B598" FromRole="SolicitudVacaciones" ToRole="EstatusSolicitud" />
+          <NavigationProperty Name="HistorialAprobaciones" Relationship="Self.FK__Historial__IdSol__46E78A0C" FromRole="SolicitudVacaciones" ToRole="HistorialAprobaciones" />
+        </EntityType>
+        <Association Name="FK__Empleado__IdDepa__286302EC">
+          <End Role="Departamento" Type="Self.Departamento" Multiplicity="0..1" />
+          <End Role="Empleado" Type="Self.Empleado" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Departamento">
+              <PropertyRef Name="IdDepartamento" />
+            </Principal>
+            <Dependent Role="Empleado">
+              <PropertyRef Name="IdDepartamento" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__DetalleSo__IdSol__36B12243">
+          <End Role="SolicitudVacaciones" Type="Self.SolicitudVacacione" Multiplicity="0..1" />
+          <End Role="DetalleSolicitudVacaciones" Type="Self.DetalleSolicitudVacacione" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SolicitudVacaciones">
+              <PropertyRef Name="IdSolicitud" />
+            </Principal>
+            <Dependent Role="DetalleSolicitudVacaciones">
+              <PropertyRef Name="IdSolicitud" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Empleado__IdPues__276EDEB3">
+          <End Role="Puesto" Type="Self.Puesto" Multiplicity="0..1" />
+          <End Role="Empleado" Type="Self.Empleado" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Puesto">
+              <PropertyRef Name="IdPuesto" />
+            </Principal>
+            <Dependent Role="Empleado">
+              <PropertyRef Name="IdPuesto" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__JefeEmple__IdEmp__59FA5E80">
+          <End Role="Empleado" Type="Self.Empleado" Multiplicity="0..1" />
+          <End Role="JefeEmpleado" Type="Self.JefeEmpleado" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Empleado">
+              <PropertyRef Name="IdEmpleado" />
+            </Principal>
+            <Dependent Role="JefeEmpleado">
+              <PropertyRef Name="IdEmpleado" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PeriodoVa__IdEmp__2B3F6F97">
+          <End Role="Empleado" Type="Self.Empleado" Multiplicity="0..1" />
+          <End Role="PeriodoVacacional" Type="Self.PeriodoVacacional" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Empleado">
+              <PropertyRef Name="IdEmpleado" />
+            </Principal>
+            <Dependent Role="PeriodoVacacional">
+              <PropertyRef Name="IdEmpleado" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Solicitud__IdEmp__32E0915F">
+          <End Role="Empleado" Type="Self.Empleado" Multiplicity="0..1" />
+          <End Role="SolicitudVacaciones" Type="Self.SolicitudVacacione" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Empleado">
+              <PropertyRef Name="IdEmpleado" />
+            </Principal>
+            <Dependent Role="SolicitudVacaciones">
+              <PropertyRef Name="IdEmpleado" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Historial__IdEmp__47DBAE45">
+          <End Role="EmpleadoAccion" Type="Self.EmpleadoAccion" Multiplicity="0..1" />
+          <End Role="HistorialAprobaciones" Type="Self.HistorialAprobacione" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EmpleadoAccion">
+              <PropertyRef Name="IdEmpleadoAccion" />
+            </Principal>
+            <Dependent Role="HistorialAprobaciones">
+              <PropertyRef Name="IdEmpleadoAccion" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Solicitud__IdEst__33D4B598">
+          <End Role="EstatusSolicitud" Type="Self.EstatusSolicitud" Multiplicity="0..1" />
+          <End Role="SolicitudVacaciones" Type="Self.SolicitudVacacione" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EstatusSolicitud">
+              <PropertyRef Name="IdEstatusSolicitud" />
+            </Principal>
+            <Dependent Role="SolicitudVacaciones">
+              <PropertyRef Name="IdEstatusSolicitud" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Historial__IdSol__46E78A0C">
+          <End Role="SolicitudVacaciones" Type="Self.SolicitudVacacione" Multiplicity="0..1" />
+          <End Role="HistorialAprobaciones" Type="Self.HistorialAprobacione" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SolicitudVacaciones">
+              <PropertyRef Name="IdSolicitud" />
+            </Principal>
+            <Dependent Role="HistorialAprobaciones">
+              <PropertyRef Name="IdSolicitud" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__JefeEmple__IdJef__5AEE82B9">
+          <End Role="Jefe" Type="Self.Jefe" Multiplicity="0..1" />
+          <End Role="JefeEmpleado" Type="Self.JefeEmpleado" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Jefe">
+              <PropertyRef Name="IdJefe" />
+            </Principal>
+            <Dependent Role="JefeEmpleado">
+              <PropertyRef Name="IdJefe" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="SistemaVacacionesEntities1" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Departamentoes" EntityType="Self.Departamento" />
+          <EntitySet Name="DetalleSolicitudVacaciones" EntityType="Self.DetalleSolicitudVacacione" />
+          <EntitySet Name="Empleadoes" EntityType="Self.Empleado" />
+          <EntitySet Name="EmpleadoAccions" EntityType="Self.EmpleadoAccion" />
+          <EntitySet Name="EstatusSolicituds" EntityType="Self.EstatusSolicitud" />
+          <EntitySet Name="HistorialAprobaciones" EntityType="Self.HistorialAprobacione" />
+          <EntitySet Name="Jefes" EntityType="Self.Jefe" />
+          <EntitySet Name="JefeEmpleadoes" EntityType="Self.JefeEmpleado" />
+          <EntitySet Name="LoginUsuarios" EntityType="Self.LoginUsuario" />
+          <EntitySet Name="PeriodoVacacionals" EntityType="Self.PeriodoVacacional" />
+          <EntitySet Name="Puestoes" EntityType="Self.Puesto" />
+          <EntitySet Name="SolicitudVacaciones" EntityType="Self.SolicitudVacacione" />
+          <AssociationSet Name="FK__Empleado__IdDepa__286302EC" Association="Self.FK__Empleado__IdDepa__286302EC">
+            <End Role="Departamento" EntitySet="Departamentoes" />
+            <End Role="Empleado" EntitySet="Empleadoes" />
+          </AssociationSet>
+          <AssociationSet Name="FK__DetalleSo__IdSol__36B12243" Association="Self.FK__DetalleSo__IdSol__36B12243">
+            <End Role="SolicitudVacaciones" EntitySet="SolicitudVacaciones" />
+            <End Role="DetalleSolicitudVacaciones" EntitySet="DetalleSolicitudVacaciones" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Empleado__IdPues__276EDEB3" Association="Self.FK__Empleado__IdPues__276EDEB3">
+            <End Role="Puesto" EntitySet="Puestoes" />
+            <End Role="Empleado" EntitySet="Empleadoes" />
+          </AssociationSet>
+          <AssociationSet Name="FK__JefeEmple__IdEmp__59FA5E80" Association="Self.FK__JefeEmple__IdEmp__59FA5E80">
+            <End Role="Empleado" EntitySet="Empleadoes" />
+            <End Role="JefeEmpleado" EntitySet="JefeEmpleadoes" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PeriodoVa__IdEmp__2B3F6F97" Association="Self.FK__PeriodoVa__IdEmp__2B3F6F97">
+            <End Role="Empleado" EntitySet="Empleadoes" />
+            <End Role="PeriodoVacacional" EntitySet="PeriodoVacacionals" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Solicitud__IdEmp__32E0915F" Association="Self.FK__Solicitud__IdEmp__32E0915F">
+            <End Role="Empleado" EntitySet="Empleadoes" />
+            <End Role="SolicitudVacaciones" EntitySet="SolicitudVacaciones" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Historial__IdEmp__47DBAE45" Association="Self.FK__Historial__IdEmp__47DBAE45">
+            <End Role="EmpleadoAccion" EntitySet="EmpleadoAccions" />
+            <End Role="HistorialAprobaciones" EntitySet="HistorialAprobaciones" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Solicitud__IdEst__33D4B598" Association="Self.FK__Solicitud__IdEst__33D4B598">
+            <End Role="EstatusSolicitud" EntitySet="EstatusSolicituds" />
+            <End Role="SolicitudVacaciones" EntitySet="SolicitudVacaciones" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Historial__IdSol__46E78A0C" Association="Self.FK__Historial__IdSol__46E78A0C">
+            <End Role="SolicitudVacaciones" EntitySet="SolicitudVacaciones" />
+            <End Role="HistorialAprobaciones" EntitySet="HistorialAprobaciones" />
+          </AssociationSet>
+          <AssociationSet Name="FK__JefeEmple__IdJef__5AEE82B9" Association="Self.FK__JefeEmple__IdJef__5AEE82B9">
+            <End Role="Jefe" EntitySet="Jefes" />
+            <End Role="JefeEmpleado" EntitySet="JefeEmpleadoes" />
+          </AssociationSet>
+          <FunctionImport Name="AccionAdd">
+            <Parameter Name="IdSolicitud" Mode="In" Type="Int32" />
+            <Parameter Name="IdEmpleadoAccion" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="DepartamentoGetAll" ReturnType="Collection(SistemaVacacionesModel.DepartamentoGetAll_Result)" />
+          <FunctionImport Name="EmpleadoAdd">
+            <Parameter Name="Nombre" Mode="In" Type="String" />
+            <Parameter Name="ApellidoPaterno" Mode="In" Type="String" />
+            <Parameter Name="ApellidoMaterno" Mode="In" Type="String" />
+            <Parameter Name="FechaIngreso" Mode="In" Type="DateTime" />
+            <Parameter Name="Correo" Mode="In" Type="String" />
+            <Parameter Name="IdPuesto" Mode="In" Type="Int32" />
+            <Parameter Name="IdDepartamento" Mode="In" Type="Int32" />
+            <Parameter Name="Estatus" Mode="In" Type="Boolean" />
+            <Parameter Name="DiasDisponibles" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="EmpleadoDelete">
+            <Parameter Name="IdEmpleado" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="EmpleadoGetAll" ReturnType="Collection(SistemaVacacionesModel.EmpleadoGetAll_Result)" />
+          <FunctionImport Name="EmpleadoGetById" ReturnType="Collection(SistemaVacacionesModel.EmpleadoGetById_Result)">
+            <Parameter Name="IdEmpleado" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="EmpleadoUpdate">
+            <Parameter Name="IdEmpleado" Mode="In" Type="Int32" />
+            <Parameter Name="Nombre" Mode="In" Type="String" />
+            <Parameter Name="ApellidoPaterno" Mode="In" Type="String" />
+            <Parameter Name="ApellidoMaterno" Mode="In" Type="String" />
+            <Parameter Name="FechaIngreso" Mode="In" Type="DateTime" />
+            <Parameter Name="Correo" Mode="In" Type="String" />
+            <Parameter Name="IdPuesto" Mode="In" Type="Int32" />
+            <Parameter Name="IdDepartamento" Mode="In" Type="Int32" />
+            <Parameter Name="Estatus" Mode="In" Type="Boolean" />
+            <Parameter Name="DiasDisponibles" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="GetAllSolicitudes" ReturnType="Collection(SistemaVacacionesModel.GetAllSolicitudes_Result)" />
+          <FunctionImport Name="LoginUsuarioVacaciones">
+            <Parameter Name="Correo" Mode="In" Type="String" />
+            <Parameter Name="Clave" Mode="In" Type="String" />
+            <Parameter Name="Registrado" Mode="InOut" Type="Boolean" />
+            <Parameter Name="Mensaje" Mode="InOut" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="PuestoGetAll" ReturnType="Collection(SistemaVacacionesModel.PuestoGetAll_Result)" />
+          <FunctionImport Name="SolicitudesAdd">
+            <Parameter Name="IdEmpleado" Mode="In" Type="Int32" />
+            <Parameter Name="FechaSolicitud" Mode="In" Type="DateTime" />
+            <Parameter Name="FechaInicio" Mode="In" Type="DateTime" />
+            <Parameter Name="FechaFin" Mode="In" Type="DateTime" />
+            <Parameter Name="Comentarios" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="SolicitudesDelete">
+            <Parameter Name="IdSolicitud" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="UpdateEstatus">
+            <Parameter Name="IdSolicitud" Mode="In" Type="Int32" />
+            <Parameter Name="IdEstatusSolicitud" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="ValidacionUsuario" ReturnType="Collection(Int32)">
+            <Parameter Name="Correo" Mode="In" Type="String" />
+            <Parameter Name="Clave" Mode="In" Type="String" />
+          </FunctionImport>
+        </EntityContainer>
+        <ComplexType Name="DepartamentoGetAll_Result">
+          <Property Type="Int32" Name="IdDepartamento" Nullable="false" />
+          <Property Type="String" Name="NombreDepartamento" Nullable="true" MaxLength="20" />
+        </ComplexType>
+        <ComplexType Name="EmpleadoGetAll_Result">
+          <Property Type="Int32" Name="IdEmpleado" Nullable="false" />
+          <Property Type="String" Name="Nombre" Nullable="true" MaxLength="15" />
+          <Property Type="String" Name="ApellidoPaterno" Nullable="true" MaxLength="15" />
+          <Property Type="String" Name="ApellidoMaterno" Nullable="true" MaxLength="15" />
+          <Property Type="DateTime" Name="FechaIngreso" Nullable="true" />
+          <Property Type="String" Name="Correo" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="IdPuesto" Nullable="true" />
+          <Property Type="Int32" Name="IdDepartamento" Nullable="true" />
+          <Property Type="Boolean" Name="Estatus" Nullable="true" />
+          <Property Type="Int32" Name="DiasDisponibles" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="EmpleadoGetById_Result">
+          <Property Type="Int32" Name="IdEmpleado" Nullable="false" />
+          <Property Type="String" Name="Nombre" Nullable="true" MaxLength="15" />
+          <Property Type="String" Name="ApellidoPaterno" Nullable="true" MaxLength="15" />
+          <Property Type="String" Name="ApellidoMaterno" Nullable="true" MaxLength="15" />
+          <Property Type="DateTime" Name="FechaIngreso" Nullable="true" />
+          <Property Type="String" Name="Correo" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="IdPuesto" Nullable="true" />
+          <Property Type="Int32" Name="IdDepartamento" Nullable="true" />
+          <Property Type="Boolean" Name="Estatus" Nullable="true" />
+          <Property Type="Int32" Name="DiasDisponibles" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="GetAllSolicitudes_Result">
+          <Property Type="Int32" Name="IdSolicitud" Nullable="false" />
+          <Property Type="String" Name="Nombre" Nullable="true" MaxLength="15" />
+          <Property Type="String" Name="ApellidoPaterno" Nullable="true" MaxLength="15" />
+          <Property Type="DateTime" Name="FechaSolicitud" Nullable="true" />
+          <Property Type="DateTime" Name="FechaInicio" Nullable="true" />
+          <Property Type="DateTime" Name="FechaFin" Nullable="true" />
+          <Property Type="String" Name="Comentarios" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="NombreEstatus" Nullable="true" MaxLength="15" />
+          <Property Type="String" Name="NombreAccion" Nullable="true" MaxLength="50" />
+          <Property Type="Int32" Name="IdEmpleadoAccion" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="PuestoGetAll_Result">
+          <Property Type="Int32" Name="IdPuesto" Nullable="false" />
+          <Property Type="String" Name="NombrePuesto" Nullable="true" MaxLength="20" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="SistemaVacacionesModelStoreContainer" CdmEntityContainer="SistemaVacacionesEntities1">
+          <EntitySetMapping Name="Departamentoes">
+            <EntityTypeMapping TypeName="SistemaVacacionesModel.Departamento">
+              <MappingFragment StoreEntitySet="Departamento">
+                <ScalarProperty Name="IdDepartamento" ColumnName="IdDepartamento" />
+                <ScalarProperty Name="NombreDepartamento" ColumnName="NombreDepartamento" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DetalleSolicitudVacaciones">
+            <EntityTypeMapping TypeName="SistemaVacacionesModel.DetalleSolicitudVacacione">
+              <MappingFragment StoreEntitySet="DetalleSolicitudVacaciones">
+                <ScalarProperty Name="IdDetalle" ColumnName="IdDetalle" />
+                <ScalarProperty Name="IdSolicitud" ColumnName="IdSolicitud" />
+                <ScalarProperty Name="Fecha" ColumnName="Fecha" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Empleadoes">
+            <EntityTypeMapping TypeName="SistemaVacacionesModel.Empleado">
+              <MappingFragment StoreEntitySet="Empleado">
+                <ScalarProperty Name="IdEmpleado" ColumnName="IdEmpleado" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="ApellidoPaterno" ColumnName="ApellidoPaterno" />
+                <ScalarProperty Name="ApellidoMaterno" ColumnName="ApellidoMaterno" />
+                <ScalarProperty Name="FechaIngreso" ColumnName="FechaIngreso" />
+                <ScalarProperty Name="Correo" ColumnName="Correo" />
+                <ScalarProperty Name="IdPuesto" ColumnName="IdPuesto" />
+                <ScalarProperty Name="IdDepartamento" ColumnName="IdDepartamento" />
+                <ScalarProperty Name="Estatus" ColumnName="Estatus" />
+                <ScalarProperty Name="DiasDisponibles" ColumnName="DiasDisponibles" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EmpleadoAccions">
+            <EntityTypeMapping TypeName="SistemaVacacionesModel.EmpleadoAccion">
+              <MappingFragment StoreEntitySet="EmpleadoAccion">
+                <ScalarProperty Name="IdEmpleadoAccion" ColumnName="IdEmpleadoAccion" />
+                <ScalarProperty Name="NombreAccion" ColumnName="NombreAccion" />
+                <ScalarProperty Name="Comentarios" ColumnName="Comentarios" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EstatusSolicituds">
+            <EntityTypeMapping TypeName="SistemaVacacionesModel.EstatusSolicitud">
+              <MappingFragment StoreEntitySet="EstatusSolicitud">
+                <ScalarProperty Name="IdEstatusSolicitud" ColumnName="IdEstatusSolicitud" />
+                <ScalarProperty Name="NombreEstatus" ColumnName="NombreEstatus" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HistorialAprobaciones">
+            <EntityTypeMapping TypeName="SistemaVacacionesModel.HistorialAprobacione">
+              <MappingFragment StoreEntitySet="HistorialAprobaciones">
+                <ScalarProperty Name="IdHistorial" ColumnName="IdHistorial" />
+                <ScalarProperty Name="IdSolicitud" ColumnName="IdSolicitud" />
+                <ScalarProperty Name="FechaAccion" ColumnName="FechaAccion" />
+                <ScalarProperty Name="IdEmpleadoAccion" ColumnName="IdEmpleadoAccion" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Jefes">
+            <EntityTypeMapping TypeName="SistemaVacacionesModel.Jefe">
+              <MappingFragment StoreEntitySet="Jefe">
+                <ScalarProperty Name="IdJefe" ColumnName="IdJefe" />
+                <ScalarProperty Name="NombreJefe" ColumnName="NombreJefe" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="JefeEmpleadoes">
+            <EntityTypeMapping TypeName="SistemaVacacionesModel.JefeEmpleado">
+              <MappingFragment StoreEntitySet="JefeEmpleado">
+                <ScalarProperty Name="IdJefeEmpleado" ColumnName="IdJefeEmpleado" />
+                <ScalarProperty Name="IdEmpleado" ColumnName="IdEmpleado" />
+                <ScalarProperty Name="IdJefe" ColumnName="IdJefe" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LoginUsuarios">
+            <EntityTypeMapping TypeName="SistemaVacacionesModel.LoginUsuario">
+              <MappingFragment StoreEntitySet="LoginUsuario">
+                <ScalarProperty Name="IdLoginUsuario" ColumnName="IdLoginUsuario" />
+                <ScalarProperty Name="Correo" ColumnName="Correo" />
+                <ScalarProperty Name="Clave" ColumnName="Clave" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PeriodoVacacionals">
+            <EntityTypeMapping TypeName="SistemaVacacionesModel.PeriodoVacacional">
+              <MappingFragment StoreEntitySet="PeriodoVacacional">
+                <ScalarProperty Name="IdPeriodoVacacional" ColumnName="IdPeriodoVacacional" />
+                <ScalarProperty Name="IdEmpleado" ColumnName="IdEmpleado" />
+                <ScalarProperty Name="lapso" ColumnName="lapso" />
+                <ScalarProperty Name="DiasOtorgados" ColumnName="DiasOtorgados" />
+                <ScalarProperty Name="DiasTomados" ColumnName="DiasTomados" />
+                <ScalarProperty Name="DiasRestantes" ColumnName="DiasRestantes" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Puestoes">
+            <EntityTypeMapping TypeName="SistemaVacacionesModel.Puesto">
+              <MappingFragment StoreEntitySet="Puesto">
+                <ScalarProperty Name="IdPuesto" ColumnName="IdPuesto" />
+                <ScalarProperty Name="NombrePuesto" ColumnName="NombrePuesto" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SolicitudVacaciones">
+            <EntityTypeMapping TypeName="SistemaVacacionesModel.SolicitudVacacione">
+              <MappingFragment StoreEntitySet="SolicitudVacaciones">
+                <ScalarProperty Name="IdSolicitud" ColumnName="IdSolicitud" />
+                <ScalarProperty Name="IdEmpleado" ColumnName="IdEmpleado" />
+                <ScalarProperty Name="FechaSolicitud" ColumnName="FechaSolicitud" />
+                <ScalarProperty Name="FechaInicio" ColumnName="FechaInicio" />
+                <ScalarProperty Name="FechaFin" ColumnName="FechaFin" />
+                <ScalarProperty Name="TotalDias" ColumnName="TotalDias" />
+                <ScalarProperty Name="Comentarios" ColumnName="Comentarios" />
+                <ScalarProperty Name="IdEstatusSolicitud" ColumnName="IdEstatusSolicitud" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="AccionAdd" FunctionName="SistemaVacacionesModel.Store.AccionAdd" />
+          <FunctionImportMapping FunctionImportName="DepartamentoGetAll" FunctionName="SistemaVacacionesModel.Store.DepartamentoGetAll">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="SistemaVacacionesModel.DepartamentoGetAll_Result">
+                <ScalarProperty Name="IdDepartamento" ColumnName="IdDepartamento" />
+                <ScalarProperty Name="NombreDepartamento" ColumnName="NombreDepartamento" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="EmpleadoAdd" FunctionName="SistemaVacacionesModel.Store.EmpleadoAdd" />
+          <FunctionImportMapping FunctionImportName="EmpleadoDelete" FunctionName="SistemaVacacionesModel.Store.EmpleadoDelete" />
+          <FunctionImportMapping FunctionImportName="EmpleadoGetAll" FunctionName="SistemaVacacionesModel.Store.EmpleadoGetAll">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="SistemaVacacionesModel.EmpleadoGetAll_Result">
+                <ScalarProperty Name="IdEmpleado" ColumnName="IdEmpleado" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="ApellidoPaterno" ColumnName="ApellidoPaterno" />
+                <ScalarProperty Name="ApellidoMaterno" ColumnName="ApellidoMaterno" />
+                <ScalarProperty Name="FechaIngreso" ColumnName="FechaIngreso" />
+                <ScalarProperty Name="Correo" ColumnName="Correo" />
+                <ScalarProperty Name="IdPuesto" ColumnName="IdPuesto" />
+                <ScalarProperty Name="IdDepartamento" ColumnName="IdDepartamento" />
+                <ScalarProperty Name="Estatus" ColumnName="Estatus" />
+                <ScalarProperty Name="DiasDisponibles" ColumnName="DiasDisponibles" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="EmpleadoGetById" FunctionName="SistemaVacacionesModel.Store.EmpleadoGetById">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="SistemaVacacionesModel.EmpleadoGetById_Result">
+                <ScalarProperty Name="IdEmpleado" ColumnName="IdEmpleado" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="ApellidoPaterno" ColumnName="ApellidoPaterno" />
+                <ScalarProperty Name="ApellidoMaterno" ColumnName="ApellidoMaterno" />
+                <ScalarProperty Name="FechaIngreso" ColumnName="FechaIngreso" />
+                <ScalarProperty Name="Correo" ColumnName="Correo" />
+                <ScalarProperty Name="IdPuesto" ColumnName="IdPuesto" />
+                <ScalarProperty Name="IdDepartamento" ColumnName="IdDepartamento" />
+                <ScalarProperty Name="Estatus" ColumnName="Estatus" />
+                <ScalarProperty Name="DiasDisponibles" ColumnName="DiasDisponibles" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="EmpleadoUpdate" FunctionName="SistemaVacacionesModel.Store.EmpleadoUpdate" />
+          <FunctionImportMapping FunctionImportName="GetAllSolicitudes" FunctionName="SistemaVacacionesModel.Store.GetAllSolicitudes">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="SistemaVacacionesModel.GetAllSolicitudes_Result">
+                <ScalarProperty Name="IdSolicitud" ColumnName="IdSolicitud" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="ApellidoPaterno" ColumnName="ApellidoPaterno" />
+                <ScalarProperty Name="FechaSolicitud" ColumnName="FechaSolicitud" />
+                <ScalarProperty Name="FechaInicio" ColumnName="FechaInicio" />
+                <ScalarProperty Name="FechaFin" ColumnName="FechaFin" />
+                <ScalarProperty Name="Comentarios" ColumnName="Comentarios" />
+                <ScalarProperty Name="NombreEstatus" ColumnName="NombreEstatus" />
+                <ScalarProperty Name="NombreAccion" ColumnName="NombreAccion" />
+                <ScalarProperty Name="IdEmpleadoAccion" ColumnName="IdEmpleadoAccion" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="LoginUsuarioVacaciones" FunctionName="SistemaVacacionesModel.Store.LoginUsuarioVacaciones" />
+          <FunctionImportMapping FunctionImportName="PuestoGetAll" FunctionName="SistemaVacacionesModel.Store.PuestoGetAll">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="SistemaVacacionesModel.PuestoGetAll_Result">
+                <ScalarProperty Name="IdPuesto" ColumnName="IdPuesto" />
+                <ScalarProperty Name="NombrePuesto" ColumnName="NombrePuesto" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SolicitudesAdd" FunctionName="SistemaVacacionesModel.Store.SolicitudesAdd" />
+          <FunctionImportMapping FunctionImportName="SolicitudesDelete" FunctionName="SistemaVacacionesModel.Store.SolicitudesDelete" />
+          <FunctionImportMapping FunctionImportName="UpdateEstatus" FunctionName="SistemaVacacionesModel.Store.UpdateEstatus" />
+          <FunctionImportMapping FunctionImportName="ValidacionUsuario" FunctionName="SistemaVacacionesModel.Store.ValidacionUsuario" />
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

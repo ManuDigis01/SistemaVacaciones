@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Risosu IT</title>
+
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+    <!-- Bootstrap Icons (solo uno, no duplicado) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+
+<body class="bg-light d-flex flex-column min-vh-100">
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm"
+         style="background: linear-gradient(90deg, #0B3C49, #000000);">
+
+        <div class="container-fluid">
+
+            <!-- Brand -->
+            <a class="navbar-brand fw-bold d-flex align-items-center"
+               href="@Url.Action("Index","Home")">
+                <i class="bi bi-cpu-fill me-2 text-danger fs-4"></i>
+                <span class="text-white">Risosu</span>
+                <span class="text-danger ms-1">IT</span>
+            </a>
+
+            <!-- Toggle -->
+            <button class="navbar-toggler border-0" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Menu -->
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto gap-2">
+
+                    <li class="nav-item">
+                        <a class="nav-link nav-custom"
+                           href="@Url.Action("Index","Home")">
+                            <i class="bi bi-house-door-fill me-1 text-danger"></i>
+                            Home
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link nav-custom"
+                           href="@Url.Action("GetAll","Sistema")">
+                            <i class="bi bi-people-fill me-1 text-danger"></i>
+                            Empleados
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO -->
+    <div class="container py-4 flex-grow-1">
+        @RenderBody()
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-white text-center text-muted py-3 border-top">
+        <small>
+            &copy; @DateTime.Now.Year - Risosu IT. Todos los derechos reservados.
+        </small>
+    </footer>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+
+</body>
+</html>
+
+<style>
+    .nav-custom {
+        color: #E5E7EB !important;
+        padding: 8px 18px;
+        border-radius: 25px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    .nav-custom:hover {
+        background-color: rgba(220, 38, 38, 0.2);
+        color: #ffffff !important;
+    }
+
+    .navbar-brand span {
+        letter-spacing: 0.8px;
+    }
+
+    footer {
+        font-size: 0.9rem;
+    }
+</style>

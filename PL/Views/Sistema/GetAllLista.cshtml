@@ -1,0 +1,209 @@
+﻿@model ML.HistorialAprobaciones
+@{
+    ViewBag.Title = "Lista de Permisos";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid mt-4">
+
+    <!-- Barra de acciones -->
+    <div class="d-flex justify-content-end gap-3 mb-4">
+
+
+        <a href="@Url.Action("Solicitud","Sistema")"
+           class="btn btn-secondary fw-semibold shadow text-white">
+            <i class="bi bi-file-earmark-text-fill me-1"></i>
+            Solicitud de Permiso
+        </a>
+
+    </div>
+
+    <!-- Card principal -->
+    <div class="card border-0 shadow-lg">
+
+        <!-- Header -->
+        <div class="card-header text-white"
+             style="background: linear-gradient(90deg, #0F4C75, #00B4D8);">
+            <h5 class="mb-0 fw-bold">
+                <i class="bi bi-list-check me-2"></i>
+                Lista de Permisos
+            </h5>
+        </div>
+
+        <!-- Tabla -->
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle">
+
+                    <thead class="text-uppercase small fw-bold"
+                           style="background-color:#F0F9FF; color:#0F4C75;">
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Apellido</th>
+                            <th>Solicitud</th>
+                            <th>Inicio</th>
+                            <th>Fin</th>
+                            <th>Comentarios</th>
+                            <th class="text-center">Estatus</th>
+                            <th class="text-center">Acción</th>
+                            <th>Eliminar</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (Model.Historiales != null && Model.Historiales.Count > 0)
+                        {
+                            foreach (ML.HistorialAprobaciones item in Model.Historiales)
+                            {
+                                <tr>
+                                    <td class="fw-semibold text-primary">
+                                        @item.solicitud.empleado.Nombre
+                                    </td>
+                                    <td>@item.solicitud.empleado.ApellidoPaterno</td>
+                                    <td>@item.solicitud.FechaSolicitud</td>
+                                    <td>@item.solicitud.FechaInicio</td>
+                                    <td>@item.solicitud.FechaFin</td>
+                                    <td class="text-muted">
+                                        @item.solicitud.Comentarios
+                                    </td>
+
+                                    <!-- ESTATUS -->
+                                    <td class="text-center">
+                                        @if (item.solicitud.estatusSolicitud == null || item.solicitud.estatusSolicitud.NombreEstatus != "Aprobado" && item.solicitud.estatusSolicitud.NombreEstatus != "Rechazado")
+                                        {
+                                            <form method="post"
+                                                  action="@Url.Action("ActualizarEstatus", "Sistema")"
+                                                  class="d-flex justify-content-center gap-1 actualizar-estatus">
+
+                                                <input type="hidden"
+                                                       name="IdSolicitud"
+                                                       value="@item.solicitud.IdSolicitud" />
+
+                                                <button type="submit"
+                                                        name="idEstatus"
+                                                        value="1"
+                                                        class="btn btn-sm btn-outline-primary"
+                                                        onclick="alert('Se presionó: Aprobado')">
+                                                    Aprobar
+                                                </button>
+
+                                                <button type="submit"
+                                                        name="idEstatus"
+                                                        value="2"
+                                                        class="btn btn-sm btn-outline-danger"
+                                                        onclick="alert('Se presionó: Rechazado')">
+                                                    Rechazar
+                                                </button>
+
+                                                <button type="submit"
+                                                        name="idEstatus"
+                                                        value="3"
+                                                        class="btn btn-sm btn-outline-secondary"
+                                                        onclick="alert('Se presionó: En espera')">
+                                                    En espera
+                                                </button>
+
+
+                                            </form>
+                                        }
+                                        else if (item.solicitud.estatusSolicitud.NombreEstatus == "Aprobado")
+                                        {
+                                            <span class="badge rounded-pill bg-primary px-3">
+                                                Aprobado
+                                            </span>
+                                        }
+                                        else if (item.solicitud.estatusSolicitud.NombreEstatus == "Rechazado")
+                                        {
+                                            <span class="badge rounded-pill bg-danger px-3">
+                                                Rechazado
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td class="text-center">
+                                        @if (item.EmpleadoAccion != null &&
+                                             item.EmpleadoAccion.IdEmpleadoAccion > 0 &&
+                                             !string.IsNullOrEmpty(item.EmpleadoAccion.NombreAccion))
+                                        {
+                                            <span class="badge rounded-pill bg-info px-3">
+                                                @item.EmpleadoAccion.NombreAccion
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <form method="post"
+                                                  action="@Url.Action("ActualizarAccion", "Sistema")"
+                                                  class="actualizar-accion">
+
+                                                <input type="hidden"
+                                                       name="solicitud.IdSolicitud"
+                                                       value="@item.solicitud.IdSolicitud" />
+
+                                                <select name="EmpleadoAccion.IdEmpleadoAccion"
+                                                        class="form-select form-select-sm"
+                                                        onchange="this.form.submit()">
+
+                                                    <option value="">Seleccione</option>
+                                                    <option value="1">Jefe</option>
+                                                    <option value="4">RH</option>
+
+                                                </select>
+                                            </form>
+                                        }
+                                    </td>
+
+
+                                    <td class="text-center">
+                                        <a href="@Url.Action("DeleteSolicitud","Sistema", new { IdSolicitud = item.solicitud.IdSolicitud })"
+                                           class="btn btn-sm btn-outline-danger"
+                                           onclick="return confirm('¿Eliminar este empleado?')">
+                                            <i class="bi bi-trash-fill"></i>
+                                        </a>
+
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="8" class="text-center text-muted py-4">
+                                    No hay registros disponibles
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+
+
+    $(document).on('submit', 'form.actualizar-estatus', function (e) {
+        e.preventDefault();
+        var form = $(this);
+        $.post(form.attr('action'), form.serialize(), function (data) {
+            $('#tabla-permisos').html(data); // reemplaza el div de la tabla
+        });
+    });
+
+
+
+
+    $(document).on('submit', 'form.actualizar-accion', function (e) {
+        e.preventDefault();
+
+        var form = $(this);
+
+        $.post(form.attr('action'), form.serialize(), function (data) {
+            $('#tabla-permisos').html(data);
+        });
+    });
+
+
+</script>
