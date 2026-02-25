@@ -200,7 +200,7 @@ namespace PL.Controllers
                     {
 
 
-                        ViewBag.Message = "La solicituda creada correctamente :D ";
+                        ViewBag.Message = "La solicituda creada correctamente ";
 
 
 
